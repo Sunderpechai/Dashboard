@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+    <header class="header">
+        <div class="title">
+            <h1>Corporate Operations Dashboard</h1>
+            <p>Real-time operational insights and performance metrics</p>
+        </div>
+        <div class="right">
+            <div class="datetime" id="datetime"></div>
+            <div class="logo">
+                <img src="/static/images/image.png" alt="Company Logo" />
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        {% if machines %}
+        <div class="grid">
+            {% for m in machines %}
+            <div class="card">
+                <div class="card-header">
+                    <span class="name">{{ m.name }}</span>
+                    <span class="status {{ m.status|lower }}">{{ m.status }}</span>
+                </div>
+                <div class="card-body">
+                    <div><strong>Product:</strong> {{ m.product or '-' }}</div>
+                    <div><strong>Customer:</strong> {{ m.customer or '-' }}</div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p>No machines registered yet.</p>
+        {% endif %}
+    </main>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('datetime').textContent = now.toLocaleString();
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+</html>
